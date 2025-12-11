@@ -1,0 +1,305 @@
+SIMPLE CALCULATOR
+#include <iostream>
+using namespace std;
+class Calculator {
+public:
+    double operand1, operand2;
+    char operation;
+
+    void setOperandsAndOperation() {
+        cout << "Enter operand 1: ";
+        cin >> operand1;
+
+        cout << "Enter operand 2: ";
+        cin >> operand2;
+
+        cout << "Enter operation (+, -, *, /): ";
+        cin >> operation;
+    }
+
+    double calculate() {
+        switch (operation) {
+            case '+':
+                return operand1 + operand2;
+
+            case '-':
+                return operand1 - operand2;
+
+            case '*':
+                return operand1 * operand2;
+
+            case '/':
+                if (operand2 == 0) {
+                    cout << "Error: Division by zero" << endl;
+                    return 0;
+                } else {
+                    return operand1 / operand2;
+                }
+
+            default:
+                cout << "Invalid operation" << endl;
+                return 0;
+        }
+    }
+
+    ~Calculator() {
+        cout << "Calculator object destroyed" << endl;
+    }
+};
+
+int main() {
+    Calculator c;
+    c.setOperandsAndOperation();
+    double result = c.calculate();
+
+    cout << "Result: " << result << endl;
+
+    return 0;
+}
+     TASK4-TO-DO LIST
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+int main() {
+    vector<string> tasks;
+    vector<bool> completed;
+
+    int choice;
+
+    while (true) {
+        cout << "\n----- SIMPLE TO-DO LIST -----\n";
+        cout << "1. Add Task\n";
+        cout << "2. View Tasks\n";
+        cout << "3. Mark Task as Completed\n";
+        cout << "4. Delete Task\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            cin.ignore();
+            string task;
+            cout << "Enter task: ";
+            getline(cin, task);
+
+            tasks.push_back(task);
+            completed.push_back(false);
+
+            cout << "Task added!\n";
+        }
+
+        else if (choice == 2) {
+            if (tasks.empty()) {
+                cout << "No tasks available.\n";
+            } else {
+                cout << "\n--- TASK LIST ---\n";
+                for (int i = 0; i < tasks.size(); i++) {
+                    cout << i + 1 << ". " << tasks[i] 
+                         << " [" << (completed[i] ? "Completed" : "Pending") << "]\n";
+                }
+            }
+        }
+
+        else if (choice == 3) {
+            int num;
+            cout << "Enter task number to mark completed: ";
+            cin >> num;
+
+            if (num >= 1 && num <= tasks.size()) {
+                completed[num - 1] = true;
+                cout << "Task marked as completed!\n";
+            } else {
+                cout << "Invalid task number!\n";
+            }
+        }
+
+        else if (choice == 4) {
+            int num;
+            cout << "Enter task number to delete: ";
+            cin >> num;
+
+            if (num >= 1 && num <= tasks.size()) {
+                tasks.erase(tasks.begin() + (num - 1));
+                completed.erase(completed.begin() + (num - 1));
+                cout << "Task deleted!\n";
+            } else {
+                cout << "Invalid task number!\n";
+            }
+        }
+
+        else if (choice == 5) {
+            cout << "Exiting...\n";
+            break;
+        }
+
+        else {
+            cout << "Invalid choice! Try again.\n";
+        }
+    }
+
+    return 0;
+}
+
+ Number Guessing Game 
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    srand(time(0));  // Seed random number
+    int randomNumber = rand() % 100 + 1; // Generate number between 1 and 100
+    int guess;
+
+    cout << "===== NUMBER GUESSING GAME =====\n";
+    cout << "Guess the number (1 to 100)\n";
+
+    while (true) {
+        cout << "Enter your guess: ";
+        cin >> guess;
+
+        if (guess > randomNumber) {
+            cout << "Too high! Try again.\n";
+        }
+        else if (guess < randomNumber) {
+            cout << "Too low! Try again.\n";
+        }
+        else {
+            cout << "🎉 Correct! You guessed the number!\n";
+            break;
+        }
+    }
+
+    return 0;
+}
+ Library Management System.
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+struct Book {
+    string title;
+    string author;
+    string isbn;
+    bool isAvailable;
+};
+
+int main() {
+    vector<Book> library;
+    int choice;
+
+    while (true) {
+        cout << "\n===== LIBRARY MANAGEMENT SYSTEM =====\n";
+        cout << "1. Add Book\n";
+        cout << "2. Search Book\n";
+        cout << "3. Checkout Book\n";
+        cout << "4. Return Book\n";
+        cout << "5. Calculate Fine\n";
+        cout << "6. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            Book b;
+            cin.ignore();
+            cout << "Enter Book Title: ";
+            getline(cin, b.title);
+            cout << "Enter Author: ";
+            getline(cin, b.author);
+            cout << "Enter ISBN: ";
+            getline(cin, b.isbn);
+            b.isAvailable = true;
+
+            library.push_back(b);
+            cout << "Book added successfully!\n";
+        }
+
+        else if (choice == 2) {
+            cin.ignore();
+            string key;
+            cout << "Enter title/author/ISBN to search: ";
+            getline(cin, key);
+
+            bool found = false;
+            for (auto &b : library) {
+                if (b.title == key || b.author == key || b.isbn == key) {
+                    cout << "\nBook Found:\n";
+                    cout << "Title: " << b.title << endl;
+                    cout << "Author: " << b.author << endl;
+                    cout << "ISBN: " << b.isbn << endl;
+                    cout << "Status: " << (b.isAvailable ? "Available" : "Checked out") << endl;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+                cout << "Book not found!\n";
+        }
+
+        else if (choice == 3) {
+            cin.ignore();
+            string key;
+            cout << "Enter book title to checkout: ";
+            getline(cin, key);
+
+            bool found = false;
+            for (auto &b : library) {
+                if (b.title == key && b.isAvailable) {
+                    b.isAvailable = false;
+                    cout << "Book checked out successfully!\n";
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+                cout << "Book not available or not found!\n";
+        }
+
+        else if (choice == 4) {
+            cin.ignore();
+            string key;
+            cout << "Enter book title to return: ";
+            getline(cin, key);
+
+            bool found = false;
+            for (auto &b : library) {
+                if (b.title == key && !b.isAvailable) {
+                    b.isAvailable = true;
+                    cout << "Book returned successfully!\n";
+                    found = true;
+                    break;
+                }
+            }
+            if (!found)
+                cout << "Book not found or already available!\n";
+        }
+
+        else if (choice == 5) {
+            int days;
+            cout << "Enter days overdue: ";
+            cin >> days;
+
+            int fine = days * 2; // ₹2 per day
+            cout << "Total Fine: ₹" << fine << endl;
+        }
+
+        else if (choice == 6) {
+            cout << "Exiting... Goodbye!\n";
+            break;
+        }
+
+        else {
+            cout << "Invalid choice! Try again.\n";
+        }
+    }
+
+    return 0;
+}
+
+
+
+
+
